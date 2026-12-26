@@ -47,6 +47,6 @@ function showQR(){let v=document.querySelector('input[name=pay]:checked').value;
 async function confirmOrder(){let name=cname.value.trim(),phone=cphone.value.trim(),addr=caddr.value.trim();let payEl=document.querySelector('input[name=pay]:checked');let lines=[],total=0;all.forEach((x,i)=>{if(qty[i]){lines.push({name:x[0],pack:x[3],price:x[4],qty:qty[i]});total+=qty[i]*x[4];}});
 if(!lines.length){alert("پہلے باسکٹ میں سبزی شامل کریں");return;}if(!name||!phone||!addr){alert("نام، فون نمبر اور پتہ لازمی ہے");return;}if(!pin){alert("پن لوکیشن لگائیں");return;}if(!payEl){alert("پیمنٹ کا طریقہ چنیں");return;}if(payEl.value!="Cash on Delivery"&&!paid.checked){alert("پہلے پیمنٹ کریں، پھر نشان لگائیں");return;}if(total<800){alert("کم سے کم آرڈر Rs 800 ہے");return;}
 let order={id:Date.now(),name,phone,addr,pin,payment:payEl.value,paid:payEl.value!="Cash on Delivery",items:lines,total};
-try{await fetch("https://ntfy.sh/"+TOPIC,{method:"POST",body:JSON.stringify(order)});done.textContent="✅ آپ کا آرڈر مل گیا ہے، شکریہ!";qty=all.map(()=>0);render();}catch(e){alert("انٹرنیٹ چیک کر کے دوبارہ کوشش کریں");}}
+try{await fetch("https://ntfy.sh/"+TOPIC,{method:"POST",body:JSON.stringify(order)});done.textContent="✅ آپ کا آرڈر مل گیا ہے، شکریہ!";qty=all.map(()=>0);render();}catch(e){alert("catch(e){alert(e.message)}}
 render();
 </script></body></html>
