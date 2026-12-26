@@ -1,45 +1,4 @@
 <!DOCTYPE html>
-<html lang="ur"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>READY TO COOK Admin</title>
-<style>body{margin:0;font-family:Arial,sans-serif;background:#062b16;color:#fff;padding:14px}h1{text-align:center;color:#facc15;font-size:26px}.card{background:#fff;color:#111;border-radius:18px;padding:16px;margin:14px 0;line-height:1.7;font-size:17px}.new{border:4px solid #facc15}.total{font-size:22px;font-weight:bold;color:#14532d}button{width:100%;padding:14px;border:0;border-radius:28px;background:#14532d;color:#fff;font-size:18px;font-weight:bold;margin-top:10px}.call{background:#25d366}.map{background:#2563eb}#msg{text-align:center;font-size:18px}</style></head>
-<body><h1>🧺 READY TO COOK<br>ایڈمن آرڈر</h1>
-<div id="msg">آرڈر لوڈ ہو رہے ہیں...</div><div id="list"></div>
-<script>
-const PROJECT="readytocooklahore";
-let seen=new Set(),first=true,orders=[];
-function beep(){try{let a=new (window.AudioContext||window.webkitAudioContext)();let o=a.createOscillator();o.frequency.value=880;o.connect(a.destination);o.start();setTimeout(()=>o.stop(),700);}catch(e){}}
-async function load(){
-try{
-let r=await fetch("https://firestore.googleapis.com/v1/projects/"+PROJECT+"/databases/(default)/documents/orders?pageSize=50");
-let d=await r.json();
-if(!r.ok){msg.textContent="Firebase سے آرڈر نہیں آ رہے، رولز چیک کرنے پڑیں گے";console.log(d);return;}
-let docs=d.documents||[];
-orders=docs.map(x=>{try{let o=JSON.parse(x.fields.orderJson.stringValue);o.doc=x.name;return o;}catch(e){return null;}}).filter(Boolean).sort((a,b)=>b.id-a.id);
-if(!first){orders.forEach(o=>{if(!seen.has(o.id)){beep();alert("نیا آرڈر آیا ہے!\n"+o.name+"\nRs "+o.total);}});}
-orders.forEach(o=>seen.add(o.id));first=false;
-msg.textContent=orders.length?("کل آرڈر: "+orders.length):"ابھی کوئی آرڈر نہیں آیا";
-list.innerHTML=orders.map((o,i)=>`<div class="card ${i==0?'new':''}"><b>${new Date(o.id).toLocaleString()}</b><br>👤 ${o.name}<br>📞 ${o.phone}<br>🏠 ${o.addr}<br>💰 ${o.payment}${o.paid?" (Paid)":""}<hr>${o.items.map(x=>x.qty+" x "+x.name+" "+x.pack+" = Rs "+(x.qty*x.price)).join("<br>")}<div class="total">Total: Rs ${o.total} (Delivery الگ)</div><button onclick="printBill(${i})">🖨️ بل پرنٹ کریں</button><button class="call" onclick="location.href='tel:${o.phone}'">📞 کال کریں</button><button class="map" onclick="window.open('${o.pin}')">📍 لوکیشن کھولیں</button></div>`).join("");
-}catch(e){msg.textContent="انٹرنیٹ چیک کریں";}
-}
-let printerChar=null;
-async function connectPrinter(){
-if(printerChar) return printerChar;
-let device=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:[0x18f0,0xff00,0xffe0,0x1101,"000018f0-0000-1000-8000-00805f9b34fb"]});
-let server=await device.gatt.connect();
-let services=await server.getPrimaryServices();
-for(let s of services){let chars=await s.getCharacteristics();for(let c of chars){if(c.properties.write||c.properties.writeWithoutResponse){printerChar=c;return c;}}}
-throw new Error("Printer characteristic not found");
-}
-async function printBill(i){
-let o=orders[i];
-let text="READY TO COOK\nFresh Cut Vegetables\n----------------\n"+new Date(o.id).toLocaleString()+"\nName: "+o.name+"\nPhone: "+o.phone+"\nAddress: "+o.addr+"\nPayment: "+o.payment+(o.paid?" Paid":"")+"\n----------------\n"+o.items.map(x=>x.qty+" x "+x.name+" "+x.pack+"\n   Rs "+(x.qty*x.price)).join("\n")+"\n----------------\nTOTAL: Rs "+o.total+"\nDelivery charges alag\nShukriya!\n\n\n";
-try{
-let c=await connectPrinter();
-let data=new TextEncoder().encode(text);
-for(let p=0;p<data.length;p+=100){await c.writeValue(data.slice(p,p+100));}
-alert("بل پرنٹ ہو گیا");
-}catch(e){alert("پرنٹر کنیکٹ نہیں ہوا۔ پرنٹر آن کر کے دوبارہ کوشش کریں۔\n"+e.message);}
-}
-load();setInterval(load,10000);
-</script></body></html>
+<style>body{font-family:Arial;background:#062b16;color:#fff;margin:0;padding:14px}h1{text-align:center;color:#facc15}.box{background:#fff;color:#111;border-radius:18px;padding:14px;margin:12px 0}button{background:#14532d;color:#fff;border:0;border-radius:24px;padding:12px 18px;font-size:16px;margin:4px}input{padding:11px;border:1px solid #bbb;border-radius:10px;font-size:16px;margin:4px;width:90%}.order{border:2px solid #14532d;border-radius:14px;padding:10px;margin:8px 0}#bill{background:#fff;color:#000;width:72mm;margin:auto;padding:8px;font-size:14px;display:none}.row{display:flex;justify-content:space-between}.center{text-align:center}@media print{body>*{display:none
