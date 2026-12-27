@@ -14,15 +14,14 @@ header p{margin:3px 0}
 .sec{text-align:center;color:#0d3b16;margin:22px 0 12px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 8px #0002;text-align:center;padding-bottom:12px;position:relative}
-.card img.ph{width:100%;height:150px;object-fit:cover;display:block;background:#ddd}
-.card img.mini{position:absolute;top:8px;left:8px;width:38px;height:38px;border-radius:50%;border:2px solid #d4af37;object-fit:cover;background:#fff}
+.card img.ph{width:100%;height:170px;object-fit:cover;display:block;background:#ddd}
 .wt{position:absolute;top:8px;right:8px;background:#1b7a2e;color:#fff;padding:3px 9px;border-radius:20px;font-size:13px;font-weight:700}
 .card h3{margin:10px 4px 0;font-size:17px}.ur{color:#555;margin:2px 0}
 .price{font-size:20px;font-weight:900;color:#1b7a2e;margin:6px 0}
 .qty{display:flex;justify-content:center;align-items:center;gap:14px}
 .qty button{width:42px;height:42px;border-radius:50%;border:0;background:#1b7a2e;color:#fff;font-size:24px;font-weight:900}
 .qty b{font-size:19px;min-width:24px}
-.big{grid-column:1/-1}.big img.ph{height:210px}
+.big{grid-column:1/-1}.big img.ph{height:230px}
 .off{background:#c62828;color:#fff;font-weight:900;padding:6px}
 .list{text-align:left;padding:0 16px;line-height:1.7}
 input,textarea,select{width:100%;padding:13px;margin:6px 0;border:1px solid #bbb;border-radius:10px;font-size:16px;background:#fff}
@@ -32,8 +31,8 @@ input,textarea,select{width:100%;padding:13px;margin:6px 0;border:1px solid #bbb
 .row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #eee}
 .total{font-size:23px;font-weight:900;text-align:right;margin:12px 0;color:#0d3b16}
 #bar{position:fixed;left:0;right:0;bottom:0;background:#0d3b16;color:#fff;padding:14px;text-align:center;font-size:18px;font-weight:900;z-index:9;cursor:pointer}
-.float{position:fixed;left:14px;bottom:74px;display:flex;flex-direction:column;gap:10px;z-index:9}
-.float a{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;text-decoration:none;color:#fff;box-shadow:0 2px 8px #0005}
+.float{position:fixed;left:10px;bottom:66px;display:flex;flex-direction:column;gap:8px;z-index:9}
+.float a{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;text-decoration:none;color:#fff;box-shadow:0 2px 8px #0005}
 .wa{background:#25d366}.call{background:#1976d2}
 .social{text-align:center;padding:10px}
 .social a{width:56px;height:56px;border-radius:50%;margin:6px;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 6px #0002}
@@ -100,42 +99,41 @@ Rates may change without notice.</p>
 <div id="bar" onclick="document.getElementById('orderBox').scrollIntoView({behavior:'smooth'})">🛒 باسکٹ: 0 چیزیں | Rs 0</div>
 <script>
 let SOLD_OUT=[];
-let W="https://commons.wikimedia.org/wiki/Special:FilePath/";
 let P=[
 ["Weekly Package Our Choice","ویکلی پیکج ہماری پسند","7 Days","weekly1.jpg",1380,"10% OFF","Aloo Matar آلو مٹر، Phool Gobhi Aloo پھول گوبھی آلو، Palak Aloo پالک آلو، Gajar Matar گاجر مٹر، Shaljam شلجم، Methi Aloo میتھی آلو، Baingan Aloo بینگن آلو۔ ہر سبزی 500g، ہر سبزی کے ساتھ تڑکا پیکج شامل"],
 ["Tarka Package","تڑکا پیکج","Pack","tarka.jpg",120,"Fresh","Raw Onion, Tomato, Ginger, Garlic, Green Chilli & Coriander Leaves"],
-["Aloo Gobhi","آلو گوبھی","500g",W+"Cauliflower1.jpg?width=600",170],
-["Phool Gobhi","پھول گوبھی","500g",W+"Chou-fleur_02.jpg?width=600",140],
-["Band Gobhi","بند گوبھی","500g",W+"Cabbage_Vegetable.jpg?width=600",170],
-["Bhindi","بھنڈی","500g",W+"Fresh_okra_%281%29.jpg?width=600",300],
-["Karela","کریلا","500g",W+"Momordica_charantia_bd.jpg?width=600",240],
-["Kaddu / Lauki","کدو / لوکی","500g",W+"Gourd_image.jpg?width=600",200],
-["Baingan","بینگن","500g",W+"Eggplant_Pakistan_local.jpg?width=600",170],
-["Shimla Mirch","شملہ مرچ","500g",W+"Chopped_Green_Bell_Pepper.jpg?width=600",240],
-["Palak","پالک","500g",W+"Bunch_of_Spinach_%2816752368240%29.jpg?width=600",140],
-["Sarson Ka Saag","سرسوں کا ساگ","500g",W+"Rau_-_Vegetables.jpg?width=600",170],
-["Aloo Matar","آلو مٹر","500g",W+"Peas.jpg?width=600",240],
-["Methi","میتھی","500g",W+"Fenugreek_%28Mehthi%29_%2849695827261%29.jpg?width=600",170],
-["Matar Gajar","مٹر گاجر","500g",W+"Carrots.jpg?width=600",240],
+["Aloo Gobhi","آلو گوبھی","500g","aloogobhi.jpg",170],
+["Phool Gobhi","پھول گوبھی","500g","phoolgobhi.jpg",140],
+["Band Gobhi","بند گوبھی","500g","bandgobhi.jpg",170],
+["Bhindi","بھنڈی","500g","bhindi.jpg",300],
+["Karela","کریلا","500g","karela.jpg",240],
+["Kaddu / Lauki","کدو / لوکی","500g","kaddu.jpg",200],
+["Baingan","بینگن","500g","baingan.jpg",170],
+["Shimla Mirch","شملہ مرچ","500g","shimlamirch.jpg",240],
+["Palak","پالک","500g","palak.jpg",140],
+["Sarson Ka Saag","سرسوں کا ساگ","500g","saag.jpg",170],
+["Aloo Matar","آلو مٹر","500g","aloomatar.jpg",240],
+["Methi","میتھی","500g","methi.jpg",170],
+["Matar Gajar","مٹر گاجر","500g","matargajar.jpg",240],
 ["Mix Sabzi","مکس سبزی","500g","mixsabzi.jpg",240],
-["Gajar","گاجر","500g",W+"Carrot.jpg?width=600",140],
-["Kata Pyaz","کٹا پیاز","500g",W+"Red_onion.jpg?width=600",200],
-["Lehsan","لہسن","500g",W+"Garlic.jpg?width=600",270],
-["Fried Pyaz","فرائیڈ پیاز","250g",W+"Crisp_fried_onions.jpg?width=600",320],
-["Adrak Lehsan","ادرک لہسن","250g",W+"Raw_Ginger.jpg?width=600",320],
-["Hari Mirch Dhania Pack","ہری مرچ دھنیا پیک","500g","tarka.jpg",140],
-["Salad Pack","سلاد پیک","500g",W+"Salad.jpg?width=600",200],
-["Sabz Mirch","سبز مرچ","250g",W+"Hatch_green_chile.jpg?width=600",120],
-["Sabz Dhania","سبز دھنیا","250g",W+"Coriander_01.jpg?width=600",100],
-["Podina","پودینہ","250g",W+"Mint.jpg?width=600",100],
-["Shaljam","شلجم","500g",W+"Turnip_J3.jpg?width=600",140],
-["Mooli","مولی","500g",W+"Radish_or_Mooli.jpg?width=600",140],
-["Aloo","آلو","500g",W+"Picture_of_many_potatoes.jpg?width=600",120],
+["Gajar","گاجر","500g","gajar.jpg",140],
+["Kata Pyaz","کٹا پیاز","500g","katapyaz.jpg",200],
+["Lehsan","لہسن","500g","lehsan.jpg",270],
+["Fried Pyaz","فرائیڈ پیاز","250g","friedpyaz.jpg",320],
+["Adrak Lehsan","ادرک لہسن","250g","adraklehsan.jpg",320],
+["Hari Mirch Dhania Pack","ہری مرچ دھنیا پیک","500g","harimirchdhania.jpg",140],
+["Salad Pack","سلاد پیک","500g","salad.jpg",200],
+["Sabz Mirch","سبز مرچ","250g","sabzmirch.jpg",120],
+["Sabz Dhania","سبز دھنیا","250g","sabzdhania.jpg",100],
+["Podina","پودینہ","250g","podina.jpg",100],
+["Shaljam","شلجم","500g","shaljam.jpg",140],
+["Mooli","مولی","500g","mooli.jpg",140],
+["Aloo","آلو","500g","aloo.jpg",120],
 ["Tamatar","ٹماٹر","500g","tamatar.jpg",140],
-["Kheera","کھیرا","500g",W+"Cucumber_display.jpg?width=600",170],
-["Matar","مٹر","500g",W+"Green_peas.jpg?width=600",340],
-["Nimbu","نیمبو","250g",W+"Lemon.jpg?width=600",120],
-["Adrak","ادرک","250g",W+"Gingembre.jpg?width=600",200]
+["Kheera","کھیرا","500g","kheera.jpg",170],
+["Matar","مٹر","500g","matar.jpg",340],
+["Nimbu","نیمبو","250g","nimbu.jpg",120],
+["Adrak","ادرک","250g","adrak.jpg",200]
 ];
 let cart={},pin="";
 function card(p,i,big){
@@ -143,7 +141,6 @@ function card(p,i,big){
  return `<div class="card ${big?'big':''}">
  ${p[5]?`<div class="off">🔥 ${p[5]}</div>`:""}
  <img class="ph" src="${p[3]}" onerror="this.src='mixsabzi.jpg'">
- <img class="mini" src="logo.png" onerror="this.style.display='none'">
  <span class="wt">${p[2]}</span>${sold?'<span class="sold">آج ختم</span>':""}
  <h3>${p[0]}</h3><div class="ur">${p[1]}</div>
  ${p[6]?`<div class="list">${p[6]}</div>`:""}
