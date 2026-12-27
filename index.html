@@ -32,10 +32,11 @@ input,textarea,select{width:100%;padding:13px;margin:6px 0;border:1px solid #bbb
 .row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #eee}
 .total{font-size:23px;font-weight:900;text-align:right;margin:12px 0;color:#0d3b16}
 #bar{position:fixed;left:0;right:0;bottom:0;background:#0d3b16;color:#fff;padding:14px;text-align:center;font-size:18px;font-weight:900;z-index:9;cursor:pointer}
-.float{position:fixed;right:14px;bottom:74px;display:flex;flex-direction:column;gap:10px;z-index:9}
+.float{position:fixed;left:14px;bottom:74px;display:flex;flex-direction:column;gap:10px;z-index:9}
 .float a{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;text-decoration:none;color:#fff;box-shadow:0 2px 8px #0005}
 .wa{background:#25d366}.call{background:#1976d2}
-.social{text-align:center;padding:10px}.social a{display:inline-block;margin:6px;padding:11px 16px;background:#fff;border-radius:25px;color:#0d3b16;font-weight:800;text-decoration:none;box-shadow:0 2px 6px #0002}
+.social{text-align:center;padding:10px}
+.social a{width:56px;height:56px;border-radius:50%;margin:6px;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 6px #0002}
 .qr{display:none;text-align:center}.qr img{width:230px;max-width:80%;border-radius:12px}
 .sold{position:absolute;top:52px;right:8px;background:#c62828;color:#fff;padding:4px 10px;border-radius:20px;font-weight:900}
 .note{color:#555;text-align:center;line-height:1.7}
@@ -50,15 +51,12 @@ label.chk{display:flex;gap:8px;align-items:center;margin:10px 0}label.chk input{
 <p>تازہ کٹی ہوئی سبزی، گھر بیٹھے آرڈر کریں</p>
 <p><b>Delivery Available | ڈیلیوری دستیاب ہے</b></p>
 </header>
-
 <div class="wrap">
 <h2 class="sec">⭐ Weekly Package | ویکلی پیکج ⭐</h2>
 <div class="grid" id="special"></div>
-
 <h2 class="sec">Our Menu &amp; Price List<br>ہماری سبزیاں اور ریٹ لسٹ</h2>
 <input id="search" placeholder="🔍 سبزی تلاش کریں، مثال: بھنڈی یا Bhindi" oninput="draw()">
 <div class="grid" id="grid" style="margin-top:12px"></div>
-
 <div class="box" id="orderBox">
 <h2 style="text-align:center;color:#0d3b16">🛒 آپ کا آرڈر</h2>
 <div id="cart">ابھی کوئی سبزی شامل نہیں</div>
@@ -79,73 +77,65 @@ label.chk{display:flex;gap:8px;align-items:center;margin:10px 0}label.chk input{
 <label class="chk" id="paidRow" style="display:none"><input type="checkbox" id="paid"> میں نے پیمنٹ کر دی ہے</label>
 <button class="btn" onclick="confirmOrder()">✅ Confirm، WhatsApp پر آرڈر بھیجیں</button>
 </div>
-
 <div class="box">
 <h3 style="text-align:center">🚚 Delivery Details</h3>
-<p class="note">
-Delivery available within 5 km<br>
+<p class="note">Delivery available within 5 km<br>
 Delivery charges: Rs 40 per km, confirmed on WhatsApp after your pin location<br>
 Orders open 24/7<br>
 Extra charges may apply from 9 PM to 6 AM, confirmed on WhatsApp before your order<br>
 Please allow at least 30 minutes for preparation<br>
-Rates may change without notice.
-</p>
+Rates may change without notice.</p>
 </div>
-
 <div class="social">
-<a href="https://www.facebook.com/share/19DNbmNvuk/" target="_blank">Facebook</a>
-<a href="https://www.instagram.com/read.y1960" target="_blank">Instagram</a>
-<a href="https://www.tiktok.com/@ready.to.cook2" target="_blank">TikTok</a>
-<a href="https://wa.me/923176058488" target="_blank">WhatsApp</a>
+<a href="https://www.facebook.com/share/19DNbmNvuk/" target="_blank" style="background:#1877f2"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg></a>
+<a href="https://www.instagram.com/read.y1960" target="_blank" style="background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="#fff"/></svg></a>
+<a href="https://www.tiktok.com/@ready.to.cook2" target="_blank" style="background:#000"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6c0 3.4-2.5 5.8-5.7 5.8A5.6 5.6 0 0 1 5.2 15c0-3.2 2.6-5.7 6-5.5v3.1c-1.6-.3-3 .8-3 2.4 0 1.4 1.1 2.5 2.6 2.5 1.6 0 2.7-1.2 2.7-3V3h3.1z"/></svg></a>
+<a href="https://wa.me/923176058488" target="_blank" style="background:#25d366"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></a>
 </div>
 </div>
-
 <div class="float">
 <a class="call" href="tel:03176058488">📞</a>
 <a class="wa" href="https://wa.me/923176058488" target="_blank">💬</a>
 </div>
 <div id="bar" onclick="document.getElementById('orderBox').scrollIntoView({behavior:'smooth'})">🛒 باسکٹ: 0 چیزیں | Rs 0</div>
-
 <script>
-/* جو سبزی آج ختم ہو، اس کا انگریزی نام یہاں لکھ دو، مثال: ["Bhindi","Matar"] */
 let SOLD_OUT=[];
 let W="https://commons.wikimedia.org/wiki/Special:FilePath/";
 let P=[
 ["Weekly Package Our Choice","ویکلی پیکج ہماری پسند","7 Days","weekly1.jpg",1380,"10% OFF","Aloo Matar آلو مٹر، Phool Gobhi Aloo پھول گوبھی آلو، Palak Aloo پالک آلو، Gajar Matar گاجر مٹر، Shaljam شلجم، Methi Aloo میتھی آلو، Baingan Aloo بینگن آلو۔ ہر سبزی 500g، ہر سبزی کے ساتھ تڑکا پیکج شامل"],
 ["Tarka Package","تڑکا پیکج","Pack","tarka.jpg",120,"Fresh","Raw Onion, Tomato, Ginger, Garlic, Green Chilli & Coriander Leaves"],
-["Aloo Gobhi","آلو گوبھی","500g",W+"Cauliflower.jpg?width=600",170],
-["Phool Gobhi","پھول گوبھی","500g",W+"Blumenkohl.jpg?width=600",140],
-["Band Gobhi","بند گوبھی","500g",W+"Cabbage.jpg?width=600",170],
-["Bhindi","بھنڈی","500g",W+"Okra.jpg?width=600",300],
-["Karela","کریلا","500g",W+"Bitter_melon.jpg?width=600",240],
-["Kaddu / Lauki","کدو / لوکی","500g",W+"Bottle_gourd.jpg?width=600",200],
-["Baingan","بینگن","500g",W+"Eggplant.jpg?width=600",170],
-["Shimla Mirch","شملہ مرچ","500g",W+"Bell_pepper.jpg?width=600",240],
-["Palak","پالک","500g",W+"Spinach.jpg?width=600",140],
-["Sarson Ka Saag","سرسوں کا ساگ","500g",W+"Mustard_greens.jpg?width=600",170],
+["Aloo Gobhi","آلو گوبھی","500g",W+"Cauliflower1.jpg?width=600",170],
+["Phool Gobhi","پھول گوبھی","500g",W+"Chou-fleur_02.jpg?width=600",140],
+["Band Gobhi","بند گوبھی","500g",W+"Cabbage_Vegetable.jpg?width=600",170],
+["Bhindi","بھنڈی","500g",W+"Fresh_okra_%281%29.jpg?width=600",300],
+["Karela","کریلا","500g",W+"Momordica_charantia_bd.jpg?width=600",240],
+["Kaddu / Lauki","کدو / لوکی","500g",W+"Gourd_image.jpg?width=600",200],
+["Baingan","بینگن","500g",W+"Eggplant_Pakistan_local.jpg?width=600",170],
+["Shimla Mirch","شملہ مرچ","500g",W+"Chopped_Green_Bell_Pepper.jpg?width=600",240],
+["Palak","پالک","500g",W+"Bunch_of_Spinach_%2816752368240%29.jpg?width=600",140],
+["Sarson Ka Saag","سرسوں کا ساگ","500g",W+"Rau_-_Vegetables.jpg?width=600",170],
 ["Aloo Matar","آلو مٹر","500g",W+"Peas.jpg?width=600",240],
-["Methi","میتھی","500g",W+"Fenugreek.jpg?width=600",170],
+["Methi","میتھی","500g",W+"Fenugreek_%28Mehthi%29_%2849695827261%29.jpg?width=600",170],
 ["Matar Gajar","مٹر گاجر","500g",W+"Carrots.jpg?width=600",240],
 ["Mix Sabzi","مکس سبزی","500g","mixsabzi.jpg",240],
-["Pyaz Tamatar Masala","پیاز ٹماٹر مصالحہ","500g",W+"Onions.jpg?width=600",200],
 ["Gajar","گاجر","500g",W+"Carrot.jpg?width=600",140],
 ["Kata Pyaz","کٹا پیاز","500g",W+"Red_onion.jpg?width=600",200],
 ["Lehsan","لہسن","500g",W+"Garlic.jpg?width=600",270],
-["Fried Pyaz","فرائیڈ پیاز","250g",W+"Fried_onions.jpg?width=600",320],
-["Adrak Lehsan","ادرک لہسن","250g",W+"Ginger.jpg?width=600",320],
-["Hari Mirch Dhania Pack","ہری مرچ دھنیا پیک","500g",W+"Green_chilli.jpg?width=600",140],
+["Fried Pyaz","فرائیڈ پیاز","250g",W+"Crisp_fried_onions.jpg?width=600",320],
+["Adrak Lehsan","ادرک لہسن","250g",W+"Raw_Ginger.jpg?width=600",320],
+["Hari Mirch Dhania Pack","ہری مرچ دھنیا پیک","500g","tarka.jpg",140],
 ["Salad Pack","سلاد پیک","500g",W+"Salad.jpg?width=600",200],
-["Sabz Mirch","سبز مرچ","250g",W+"Chili_pepper.jpg?width=600",120],
-["Sabz Dhania","سبز دھنیا","250g",W+"Coriander.jpg?width=600",100],
+["Sabz Mirch","سبز مرچ","250g",W+"Hatch_green_chile.jpg?width=600",120],
+["Sabz Dhania","سبز دھنیا","250g",W+"Coriander_01.jpg?width=600",100],
 ["Podina","پودینہ","250g",W+"Mint.jpg?width=600",100],
-["Shaljam","شلجم","500g",W+"Turnip.jpg?width=600",140],
-["Mooli","مولی","500g",W+"Radish.jpg?width=600",140],
-["Aloo","آلو","500g",W+"Potato.jpg?width=600",120],
+["Shaljam","شلجم","500g",W+"Turnip_J3.jpg?width=600",140],
+["Mooli","مولی","500g",W+"Radish_or_Mooli.jpg?width=600",140],
+["Aloo","آلو","500g",W+"Picture_of_many_potatoes.jpg?width=600",120],
 ["Tamatar","ٹماٹر","500g","tamatar.jpg",140],
-["Kheera","کھیرا","500g",W+"Cucumber.jpg?width=600",170],
+["Kheera","کھیرا","500g",W+"Cucumber_display.jpg?width=600",170],
 ["Matar","مٹر","500g",W+"Green_peas.jpg?width=600",340],
 ["Nimbu","نیمبو","250g",W+"Lemon.jpg?width=600",120],
-["Adrak","ادرک","250g",W+"Ginger_root.jpg?width=600",200]
+["Adrak","ادرک","250g",W+"Gingembre.jpg?width=600",200]
 ];
 let cart={},pin="";
 function card(p,i,big){
@@ -174,8 +164,7 @@ function chg(i,d){cart[i]=(cart[i]||0)+d;if(cart[i]<=0)delete cart[i];draw()}
 function sum(){return Object.entries(cart).reduce((s,[i,q])=>s+P[i][4]*q,0)}
 function render(){
  let n=Object.values(cart).reduce((s,q)=>s+q,0);
- cartDiv=document.getElementById("cart");
- cartDiv.innerHTML=Object.entries(cart).map(([i,q])=>
+ document.getElementById("cart").innerHTML=Object.entries(cart).map(([i,q])=>
   `<div class="row"><span>${P[i][1]} (${P[i][2]}) × ${q}</span><b>Rs ${P[i][4]*q}</b></div>`).join("")
   ||"ابھی کوئی سبزی شامل نہیں";
  total.textContent="TOTAL Rs "+sum();
