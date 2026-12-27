@@ -109,7 +109,7 @@ let P=[
 ["Karela","کریلا","500g","karela.jpg",240],
 ["Kaddu / Lauki","کدو / لوکی","500g","kaddu.jpg",200],
 ["Baingan","بینگن","500g","baingan.jpg",170],
-["Shimla Mirch","شملہ مرچ","500g","shimlamirch.jpg",240],
+["Shimla Mirch","شملہ مرچ","500g","Shimla.jpg",240],
 ["Palak","پالک","500g","palak.jpg",140],
 ["Sarson Ka Saag","سرسوں کا ساگ","500g","saag.jpg",170],
 ["Aloo Matar","آلو مٹر","500g","aloomatar.jpg",240],
@@ -120,11 +120,11 @@ let P=[
 ["Kata Pyaz","کٹا پیاز","500g","katapyaz.jpg",200],
 ["Lehsan","لہسن","500g","lehsan.jpg",270],
 ["Fried Pyaz","فرائیڈ پیاز","250g","friedpyaz.jpg",320],
-["Adrak Lehsan","ادرک لہسن","250g","adraklehsan.jpg",320],
+["Adrak Lehsan","ادرک لہسن","250g","adrak.jpg",320],
 ["Hari Mirch Dhania Pack","ہری مرچ دھنیا پیک","500g","harimirchdhania.jpg",140],
 ["Salad Pack","سلاد پیک","500g","salad.jpg",200],
 ["Sabz Mirch","سبز مرچ","250g","sabzmirch.jpg",120],
-["Sabz Dhania","سبز دھنیا","250g","sabzdhania.jpg",100],
+["Sabz Dhania","سبز دھنیا","250g","dhania.jpg",100],
 ["Podina","پودینہ","250g","podina.jpg",100],
 ["Shaljam","شلجم","500g","shaljam.jpg",140],
 ["Mooli","مولی","500g","mooli.jpg",140],
@@ -140,7 +140,7 @@ function card(p,i,big){
  let sold=SOLD_OUT.includes(p[0]);
  return `<div class="card ${big?'big':''}">
  ${p[5]?`<div class="off">🔥 ${p[5]}</div>`:""}
- <img class="ph" src="${p[3]}" onerror="this.src='mixsabzi.jpg'">
+ <img class="ph" src="${p[3]}" alt="${p[0]}" loading="lazy" onerror="this.onerror=null;this.src='logo.png'">
  <span class="wt">${p[2]}</span>${sold?'<span class="sold">آج ختم</span>':""}
  <h3>${p[0]}</h3><div class="ur">${p[1]}</div>
  ${p[6]?`<div class="list">${p[6]}</div>`:""}
