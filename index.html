@@ -1,47 +1,223 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8">
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>READY TO COOK</title>
-<style>body{margin:0;font-family:Arial;background:#062b16;color:#fff;text-align:center;padding-bottom:90px}header{padding:25px 15px 10px}.logo{width:190px;height:190px;object-fit:cover;border-radius:50%;border:4px solid #facc15;background:#fff}h1{margin:12px 0 0;font-size:40px}.sub{color:#facc15;font-size:19px;margin:8px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px}.card{background:#fff;color:#111;border-radius:22px;padding:12px}.card img{width:100%;height:150px;object-fit:cover;border-radius:16px}.emoji{font-size:70px;background:#dcfce7;border-radius:16px;padding:25px 0}.weekly{background:linear-gradient(160deg,#fff7cc,#fff,#dcfce7);border:3px solid #facc15}.tarka{grid-column:1/3}.tarka img{height:320px;object-fit:contain}.en{font-size:19px;font-weight:bold;margin-top:10px}.ur{font-size:20px;color:#14532d}.pack{color:#555}.rate{color:#14532d;font-weight:bold;font-size:22px;margin:6px}.off{background:#dc2626;color:#fff;font-weight:bold;border-radius:20px;padding:6px;margin:6px}.qty{display:flex;justify-content:center;align-items:center;gap:14px;margin:8px}.qty button{width:40px;height:40px;border:0;border-radius:50%;background:#14532d;color:#fff;font-size:24px}.qty b{font-size:20px;min-width:24px}.box{background:#fff;color:#111;border-radius:22px;padding:18px;margin:16px;line-height:1.9;font-size:18px;text-align:left}.box b{color:#14532d;font-size:20px}input,textarea{width:100%;box-sizing:border-box;padding:13px;margin:6px 0;border:1px solid #bbb;border-radius:12px;font-size:17px}.big,.loc{width:100%;padding:15px;border:0;border-radius:30px;color:#fff;font-size:18px;font-weight:bold;margin:8px 0}.big{background:#25d366}.loc{background:#14532d}.pay{display:block;border:2px solid #14532d;border-radius:16px;padding:12px;margin:8px 0}.pay img{width:230px;max-width:100%;display:block;margin:10px auto}.social a{display:inline-block;background:#fff;color:#14532d;font-weight:bold;border-radius:20px;padding:10px 16px;margin:6px;text-decoration:none}#bar{position:fixed;left:12px;right:12px;bottom:12px;background:#facc15;color:#111;border-radius:30px;padding:15px;font-size:18px;font-weight:bold}</style></head>
+<title>Ready To Cook Lahore</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:sans-serif;background:#f4f7f0;color:#222}
+header{background:#0d3b16;color:#fff;text-align:center;padding:20px 12px}
+.logo{width:120px;height:120px;border-radius:50%;border:4px solid #d4af37;object-fit:cover;background:#fff}
+h1{margin:10px 0 2px;letter-spacing:2px;color:#ffd54f}
+header p{margin:3px 0}
+.wrap{max-width:900px;margin:auto;padding:12px 12px 90px}
+.sec{text-align:center;color:#0d3b16;margin:22px 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 8px #0002;text-align:center;padding-bottom:12px;position:relative}
+.card img.ph{width:100%;height:150px;object-fit:cover;display:block;background:#ddd}
+.card img.mini{position:absolute;top:8px;left:8px;width:38px;height:38px;border-radius:50%;border:2px solid #d4af37;object-fit:cover;background:#fff}
+.wt{position:absolute;top:8px;right:8px;background:#1b7a2e;color:#fff;padding:3px 9px;border-radius:20px;font-size:13px;font-weight:700}
+.card h3{margin:10px 4px 0;font-size:17px}.ur{color:#555;margin:2px 0}
+.price{font-size:20px;font-weight:900;color:#1b7a2e;margin:6px 0}
+.qty{display:flex;justify-content:center;align-items:center;gap:14px}
+.qty button{width:42px;height:42px;border-radius:50%;border:0;background:#1b7a2e;color:#fff;font-size:24px;font-weight:900}
+.qty b{font-size:19px;min-width:24px}
+.big{grid-column:1/-1}.big img.ph{height:210px}
+.off{background:#c62828;color:#fff;font-weight:900;padding:6px}
+.list{text-align:left;padding:0 16px;line-height:1.7}
+input,textarea,select{width:100%;padding:13px;margin:6px 0;border:1px solid #bbb;border-radius:10px;font-size:16px;background:#fff}
+.box{background:#fff;border-radius:16px;padding:16px;margin:16px 0;box-shadow:0 2px 8px #0002}
+.btn{width:100%;padding:15px;border:0;border-radius:12px;background:#1b7a2e;color:#fff;font-size:18px;font-weight:900;margin:6px 0}
+.alt{background:#ff9800}.grey{background:#555}
+.row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #eee}
+.total{font-size:23px;font-weight:900;text-align:right;margin:12px 0;color:#0d3b16}
+#bar{position:fixed;left:0;right:0;bottom:0;background:#0d3b16;color:#fff;padding:14px;text-align:center;font-size:18px;font-weight:900;z-index:9;cursor:pointer}
+.float{position:fixed;right:14px;bottom:74px;display:flex;flex-direction:column;gap:10px;z-index:9}
+.float a{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;text-decoration:none;color:#fff;box-shadow:0 2px 8px #0005}
+.wa{background:#25d366}.call{background:#1976d2}
+.social{text-align:center;padding:10px}.social a{display:inline-block;margin:6px;padding:11px 16px;background:#fff;border-radius:25px;color:#0d3b16;font-weight:800;text-decoration:none;box-shadow:0 2px 6px #0002}
+.qr{display:none;text-align:center}.qr img{width:230px;max-width:80%;border-radius:12px}
+.sold{position:absolute;top:52px;right:8px;background:#c62828;color:#fff;padding:4px 10px;border-radius:20px;font-weight:900}
+.note{color:#555;text-align:center;line-height:1.7}
+label.chk{display:flex;gap:8px;align-items:center;margin:10px 0}label.chk input{width:auto}
+</style>
+</head>
 <body>
-<header><img class="logo" src="logo.png"><h1>READY TO COOK</h1>
-<div class="sub">Fresh Cut Vegetables, Delivered to Your Home</div>
-<div style="font-size:19px">تازہ کٹی ہوئی سبزی، گھر بیٹھے آرڈر کریں</div>
-<div class="sub">Delivery Available | ڈیلیوری دستیاب ہے</div>
-<h2 style="color:#facc15">⭐ Weekly Packages | ویکلی پیکج ⭐</h2></header>
-<div class="grid" id="topGrid"></div>
-<h2 style="color:#facc15">Our Menu &amp; Price List | ہماری سبزیاں اور ریٹ لسٹ</h2>
-<div class="grid" id="grid"></div>
-<div class="box" id="orderBox"><b>🧺 آپ کی باسکٹ | Your Basket</b>
-<div id="basket">ابھی کوئی چیز شامل نہیں</div>
-<div id="total" style="font-size:22px;font-weight:bold;color:#14532d"></div>
-<hr><b>نام، فون، پتہ اور پن لوکیشن لازمی ہے</b>
-<input id="cname" placeholder="آپ کا نام | Your Name">
-<input id="cphone" placeholder="فون نمبر | Phone Number">
-<textarea id="caddr" rows="2" placeholder="گھر کا پتہ | Home Address"></textarea>
-<button class="loc" onclick="getLoc()">📍 میری پن لوکیشن لگائیں</button>
-<div id="locmsg"></div><hr><b>پیمنٹ کا طریقہ | Payment</b>
-<label class="pay"><input type="radio" name="pay" value="Easypaisa" onchange="showQR()"> Easypaisa<span id="qr-easypaisa" style="display:none"><img src="easypaisa-qr.png">اس QR کو اسکین کر کے پیمنٹ کریں</span></label>
-<label class="pay"><input type="radio" name="pay" value="NayaPay" onchange="showQR()"> NayaPay<span id="qr-nayapay" style="display:none"><img src="nayapay-qr.png">اس QR کو اسکین کر کے پیمنٹ کریں</span></label>
-<label class="pay"><input type="radio" name="pay" value="Cash on Delivery" onchange="showQR()"> پیمنٹ ڈیلیوری پر کروں گا</label>
-<label id="paidrow" style="display:none"><input type="checkbox" id="paid"> میں نے آن لائن پیمنٹ کر دی ہے</label>
-<button class="big" onclick="confirmOrder()">✅ Confirm Order | آرڈر کنفرم کریں</button>
-<div id="done" style="font-weight:bold;color:#14532d"></div></div>
-<div class="box"><b>🚚 Delivery Details</b><br>• Delivery within 5 km<br>• Delivery charges: Rs 40 per km<br>• Minimum order: Rs 800<br>• Orders open 24/7<br>• Extra charges 9 PM to 6 AM<br>• Please allow 30 minutes for preparation</div>
-<p>Rates may change without notice.</p>
-<div class="social"><a href="https://www.facebook.com/share/19DNbmNvuk/">Facebook</a><a href="https://www.instagram.com/read.y1960">Instagram</a><a href="https://www.tiktok.com/@ready.to.cook2">TikTok</a></div>
-<div id="bar" onclick="orderBox.scrollIntoView({behavior:'smooth'})">🧺 باسکٹ دیکھیں: Rs 0</div>
+<header>
+<img class="logo" src="logo.png" alt="Ready To Cook">
+<h1>READY TO COOK</h1>
+<p>Fresh Cut Vegetables, Delivered to Your Home</p>
+<p>تازہ کٹی ہوئی سبزی، گھر بیٹھے آرڈر کریں</p>
+<p><b>Delivery Available | ڈیلیوری دستیاب ہے</b></p>
+</header>
+
+<div class="wrap">
+<h2 class="sec">⭐ Weekly Package | ویکلی پیکج ⭐</h2>
+<div class="grid" id="special"></div>
+
+<h2 class="sec">Our Menu &amp; Price List<br>ہماری سبزیاں اور ریٹ لسٹ</h2>
+<input id="search" placeholder="🔍 سبزی تلاش کریں، مثال: بھنڈی یا Bhindi" oninput="draw()">
+<div class="grid" id="grid" style="margin-top:12px"></div>
+
+<div class="box" id="orderBox">
+<h2 style="text-align:center;color:#0d3b16">🛒 آپ کا آرڈر</h2>
+<div id="cart">ابھی کوئی سبزی شامل نہیں</div>
+<div class="total" id="total">TOTAL Rs 0</div>
+<p class="note">ڈیلیوری چارج Rs 40 فی کلومیٹر، آپ کی پن لوکیشن دیکھ کر WhatsApp پر کنفرم ہوگا</p>
+<button class="btn alt" onclick="repeatOrder()">🔁 دوبارہ وہی پچھلا آرڈر</button>
+<input id="cust" placeholder="آپ کا نام *">
+<input id="phone" type="tel" placeholder="فون نمبر *">
+<textarea id="addr" rows="2" placeholder="پورا پتہ *"></textarea>
+<button class="btn grey" id="pinBtn" onclick="getPin()">📍 میری پن لوکیشن لگائیں *</button>
+<textarea id="note" rows="2" placeholder="خاص ہدایت، مثال: مرچ کم رکھنا، باریک کاٹنا"></textarea>
+<select id="pay" onchange="payChange()">
+<option value="Cash on Delivery">پیمنٹ ڈیلیوری پر</option>
+<option value="Easypaisa">Easypaisa</option>
+<option value="NayaPay">NayaPay</option>
+</select>
+<div class="qr" id="qrBox"><img id="qrImg" alt="QR"><p>QR اسکین کر کے پیمنٹ کریں، نام خود آ جائے گا</p></div>
+<label class="chk" id="paidRow" style="display:none"><input type="checkbox" id="paid"> میں نے پیمنٹ کر دی ہے</label>
+<button class="btn" onclick="confirmOrder()">✅ Confirm، WhatsApp پر آرڈر بھیجیں</button>
+</div>
+
+<div class="box">
+<h3 style="text-align:center">🚚 Delivery Details</h3>
+<p class="note">
+Delivery available within 5 km<br>
+Delivery charges: Rs 40 per km, confirmed on WhatsApp after your pin location<br>
+Orders open 24/7<br>
+Extra charges may apply from 9 PM to 6 AM, confirmed on WhatsApp before your order<br>
+Please allow at least 30 minutes for preparation<br>
+Rates may change without notice.
+</p>
+</div>
+
+<div class="social">
+<a href="https://www.facebook.com/share/19DNbmNvuk/" target="_blank">Facebook</a>
+<a href="https://www.instagram.com/read.y1960" target="_blank">Instagram</a>
+<a href="https://www.tiktok.com/@ready.to.cook2" target="_blank">TikTok</a>
+<a href="https://wa.me/923176058488" target="_blank">WhatsApp</a>
+</div>
+</div>
+
+<div class="float">
+<a class="call" href="tel:03176058488">📞</a>
+<a class="wa" href="https://wa.me/923176058488" target="_blank">💬</a>
+</div>
+<div id="bar" onclick="document.getElementById('orderBox').scrollIntoView({behavior:'smooth'})">🛒 باسکٹ: 0 چیزیں | Rs 0</div>
+
 <script>
-const topItems=[["Weekly Package Our Choice","ویکلی پیکج ہماری پسند","weekly1.jpg","7 Days",1380,"weekly","🔥 10% OFF 🔥"],["Tarka Package","تڑکا پیکج","tarka.jpg","Pack",120,"tarka",""]];
-const items=[["Aloo Gobhi","آلو گوبھی","🥦","500g",170],["Phool Gobhi","پھول گوبھی","🥦","500g",140],["Band Gobhi","بند گوبھی","🥬","500g",170],["Bhindi","بھنڈی","🌿","500g",300],["Karela","کریلا","🥒","500g",240],["Kaddu / Lauki","کدو / لوکی","🎃","500g",200],["Baingan","بینگن","🍆","500g",170],["Shimla Mirch","شملہ مرچ","🫑","500g",240],["Palak","پالک","🥬","500g",140],["Sarson Ka Saag","سرسوں کا ساگ","🥬","500g",170],["Aloo Matar","آلو مٹر","🫛","500g",240],["Methi","میتھی","🌿","500g",170],["Matar Gajar","مٹر گاجر","🥕","500g",240],["Mix Sabzi","مکس سبزی","mixsabzi.jpg","500g",240],["Pyaz Tamatar Masala","پیاز ٹماٹر مصالحہ","🍅","500g",200],["Gajar","گاجر","🥕","500g",140],["Kata Pyaz","کٹا پیاز","🧅","500g",200],["Lehsan","لہسن","🧄","500g",270],["Fried Pyaz","فرائیڈ پیاز","🧅","250g",320],["Adrak Lehsan","ادرک لہسن","🧄","250g",320],["Hari Mirch Dhania Pack","ہری مرچ دھنیا پیک","🌶️","500g",140],["Salad Pack","سلاد پیک","🥗","500g",200],["Sabz Mirch","سبز مرچ","🌶️","250g",120],["Sabz Dhania","سبز دھنیا","🌿","250g",100],["Podina","پودینہ","🍃","250g",100],["Shaljam","شلجم","🫜","500g",140],["Mooli","مولی","🥕","500g",140],["Aloo","آلو","🥔","500g",120],["Tamatar","ٹماٹر","tamatar.jpg","500g",140],["Kheera","کھیرا","🥒","500g",170],["Matar","مٹر","🫛","500g",340],["Nimbu","نیمبو","🍋","250g",120],["Adrak","ادرک","🫚","250g",200]];
-const all=topItems.concat(items);let qty=all.map(()=>0),pin="";
-function card(x,i){let pic=x[2].includes(".")?`<img src="${x[2]}">`:`<div class="emoji">${x[2]}</div>`;return `<div class="card ${x[5]||''}">${pic}${x[6]?'<div class="off">'+x[6]+'</div>':''}<div class="en">${x[0]}</div><div class="ur">${x[1]}</div><div class="pack">${x[3]} Pack</div><div class="rate">Rs ${x[4]}</div><div class="qty"><button onclick="chg(${i},-1)">-</button><b>${qty[i]}</b><button onclick="chg(${i},1)">+</button></div></div>`}
-function render(){topGrid.innerHTML=topItems.map((x,i)=>card(x,i)).join("");grid.innerHTML=items.map((x,i)=>card(x,i+2)).join("");let l=[],t=0,c=0;all.forEach((x,i)=>{if(qty[i]){l.push(qty[i]+" x "+x[0]+" "+x[3]+" = Rs "+qty[i]*x[4]);t+=qty[i]*x[4];c+=qty[i]}});basket.innerHTML=l.length?l.join("<br>"):"ابھی کوئی چیز شامل نہیں";total.textContent=l.length?"Total: Rs "+t+" (Delivery الگ)":"";bar.textContent="🧺 باسکٹ ("+c+"): Rs "+t}
-function chg(i,d){qty[i]=Math.max(0,qty[i]+d);render()}
-function getLoc(){navigator.geolocation.getCurrentPosition(p=>{pin="https://maps.google.com/?q="+p.coords.latitude+","+p.coords.longitude;locmsg.textContent="✅ پن لوکیشن لگ گئی"},()=>locmsg.textContent="لوکیشن کی اجازت دیں، پھر دوبارہ دبائیں")}
-function showQR(){let v=document.querySelector('input[name=pay]:checked').value;document.getElementById("qr-easypaisa").style.display=v=="Easypaisa"?"block":"none";document.getElementById("qr-nayapay").style.display=v=="NayaPay"?"block":"none";paidrow.style.display=v=="Cash on Delivery"?"none":"block"}
-function confirmOrder(){let name=cname.value.trim(),phone=cphone.value.trim(),addr=caddr.value.trim(),payEl=document.querySelector('input[name=pay]:checked'),t=0;all.forEach((x,i)=>t+=qty[i]*x[4]);if(!t)return alert("پہلے باسکٹ میں سبزی شامل کریں");if(!name||!phone||!addr)return alert("نام، فون نمبر اور پتہ لازمی ہے");if(!pin)return alert("پن لوکیشن لگائیں");if(!payEl)return alert("پیمنٹ کا طریقہ چنیں");if(payEl.value!="Cash on Delivery"&&!paid.checked)return alert("پہلے پیمنٹ کریں، پھر نشان لگائیں");if(t<800)return alert("کم سے کم آرڈر Rs 800 ہے");let txt="🛒 New Order - READY TO COOK\n\nName: "+name+"\nPhone: "+phone+"\nAddress: "+addr+"\nLocation: "+pin+"\nPayment: "+payEl.value+(payEl.value!="Cash on Delivery"?" (Paid)":"")+"\n\n"+all.map((x,i)=>qty[i]?qty[i]+" x "+x[0]+" "+x[3]+" = Rs "+qty[i]*x[4]:"").filter(Boolean).join("\n")+"\n\nTotal: Rs "+t+" (Delivery alag)";done.textContent="✅ آرڈر تیار ہے، WhatsApp کھل رہا ہے، وہاں Send دبائیں";window.open("https://wa.me/923176058488?text="+encodeURIComponent(txt));qty=all.map(()=>0);render()}
-render();
+/* جو سبزی آج ختم ہو، اس کا انگریزی نام یہاں لکھ دو، مثال: ["Bhindi","Matar"] */
+let SOLD_OUT=[];
+let W="https://commons.wikimedia.org/wiki/Special:FilePath/";
+let P=[
+["Weekly Package Our Choice","ویکلی پیکج ہماری پسند","7 Days","weekly1.jpg",1380,"10% OFF","Aloo Matar آلو مٹر، Phool Gobhi Aloo پھول گوبھی آلو، Palak Aloo پالک آلو، Gajar Matar گاجر مٹر، Shaljam شلجم، Methi Aloo میتھی آلو، Baingan Aloo بینگن آلو۔ ہر سبزی 500g، ہر سبزی کے ساتھ تڑکا پیکج شامل"],
+["Tarka Package","تڑکا پیکج","Pack","tarka.jpg",120,"Fresh","Raw Onion, Tomato, Ginger, Garlic, Green Chilli & Coriander Leaves"],
+["Aloo Gobhi","آلو گوبھی","500g",W+"Cauliflower.jpg?width=600",170],
+["Phool Gobhi","پھول گوبھی","500g",W+"Blumenkohl.jpg?width=600",140],
+["Band Gobhi","بند گوبھی","500g",W+"Cabbage.jpg?width=600",170],
+["Bhindi","بھنڈی","500g",W+"Okra.jpg?width=600",300],
+["Karela","کریلا","500g",W+"Bitter_melon.jpg?width=600",240],
+["Kaddu / Lauki","کدو / لوکی","500g",W+"Bottle_gourd.jpg?width=600",200],
+["Baingan","بینگن","500g",W+"Eggplant.jpg?width=600",170],
+["Shimla Mirch","شملہ مرچ","500g",W+"Bell_pepper.jpg?width=600",240],
+["Palak","پالک","500g",W+"Spinach.jpg?width=600",140],
+["Sarson Ka Saag","سرسوں کا ساگ","500g",W+"Mustard_greens.jpg?width=600",170],
+["Aloo Matar","آلو مٹر","500g",W+"Peas.jpg?width=600",240],
+["Methi","میتھی","500g",W+"Fenugreek.jpg?width=600",170],
+["Matar Gajar","مٹر گاجر","500g",W+"Carrots.jpg?width=600",240],
+["Mix Sabzi","مکس سبزی","500g","mixsabzi.jpg",240],
+["Pyaz Tamatar Masala","پیاز ٹماٹر مصالحہ","500g",W+"Onions.jpg?width=600",200],
+["Gajar","گاجر","500g",W+"Carrot.jpg?width=600",140],
+["Kata Pyaz","کٹا پیاز","500g",W+"Red_onion.jpg?width=600",200],
+["Lehsan","لہسن","500g",W+"Garlic.jpg?width=600",270],
+["Fried Pyaz","فرائیڈ پیاز","250g",W+"Fried_onions.jpg?width=600",320],
+["Adrak Lehsan","ادرک لہسن","250g",W+"Ginger.jpg?width=600",320],
+["Hari Mirch Dhania Pack","ہری مرچ دھنیا پیک","500g",W+"Green_chilli.jpg?width=600",140],
+["Salad Pack","سلاد پیک","500g",W+"Salad.jpg?width=600",200],
+["Sabz Mirch","سبز مرچ","250g",W+"Chili_pepper.jpg?width=600",120],
+["Sabz Dhania","سبز دھنیا","250g",W+"Coriander.jpg?width=600",100],
+["Podina","پودینہ","250g",W+"Mint.jpg?width=600",100],
+["Shaljam","شلجم","500g",W+"Turnip.jpg?width=600",140],
+["Mooli","مولی","500g",W+"Radish.jpg?width=600",140],
+["Aloo","آلو","500g",W+"Potato.jpg?width=600",120],
+["Tamatar","ٹماٹر","500g","tamatar.jpg",140],
+["Kheera","کھیرا","500g",W+"Cucumber.jpg?width=600",170],
+["Matar","مٹر","500g",W+"Green_peas.jpg?width=600",340],
+["Nimbu","نیمبو","250g",W+"Lemon.jpg?width=600",120],
+["Adrak","ادرک","250g",W+"Ginger_root.jpg?width=600",200]
+];
+let cart={},pin="";
+function card(p,i,big){
+ let sold=SOLD_OUT.includes(p[0]);
+ return `<div class="card ${big?'big':''}">
+ ${p[5]?`<div class="off">🔥 ${p[5]}</div>`:""}
+ <img class="ph" src="${p[3]}" onerror="this.src='mixsabzi.jpg'">
+ <img class="mini" src="logo.png" onerror="this.style.display='none'">
+ <span class="wt">${p[2]}</span>${sold?'<span class="sold">آج ختم</span>':""}
+ <h3>${p[0]}</h3><div class="ur">${p[1]}</div>
+ ${p[6]?`<div class="list">${p[6]}</div>`:""}
+ <div class="price">Rs ${p[4]}</div>
+ ${sold?'<b style="color:#c62828">آج یہ ختم ہے</b>':
+ `<div class="qty"><button onclick="chg(${i},-1)">−</button><b>${cart[i]||0}</b><button onclick="chg(${i},1)">+</button></div>`}
+ </div>`;
+}
+function draw(){
+ special.innerHTML=card(P[0],0,1)+card(P[1],1,1);
+ let q=search.value.trim().toLowerCase();
+ grid.innerHTML=P.slice(2).map((p,j)=>({p,i:j+2}))
+  .filter(x=>!q||x.p[0].toLowerCase().includes(q)||x.p[1].includes(q))
+  .map(x=>card(x.p,x.i,0)).join("")||"<p>یہ سبزی نہیں ملی</p>";
+ render();
+}
+function chg(i,d){cart[i]=(cart[i]||0)+d;if(cart[i]<=0)delete cart[i];draw()}
+function sum(){return Object.entries(cart).reduce((s,[i,q])=>s+P[i][4]*q,0)}
+function render(){
+ let n=Object.values(cart).reduce((s,q)=>s+q,0);
+ cartDiv=document.getElementById("cart");
+ cartDiv.innerHTML=Object.entries(cart).map(([i,q])=>
+  `<div class="row"><span>${P[i][1]} (${P[i][2]}) × ${q}</span><b>Rs ${P[i][4]*q}</b></div>`).join("")
+  ||"ابھی کوئی سبزی شامل نہیں";
+ total.textContent="TOTAL Rs "+sum();
+ bar.textContent="🛒 باسکٹ: "+n+" چیزیں | Rs "+sum()+" | آرڈر کریں";
+}
+function getPin(){
+ if(!navigator.geolocation)return alert("اس فون میں لوکیشن نہیں چل رہی");
+ pinBtn.textContent="📍 لوکیشن لگ رہی ہے...";
+ navigator.geolocation.getCurrentPosition(function(pos){
+  pin="https://maps.google.com/?q="+pos.coords.latitude+","+pos.coords.longitude;
+  pinBtn.textContent="✅ پن لوکیشن لگ گئی";
+ },function(){pinBtn.textContent="📍 میری پن لوکیشن لگائیں *";alert("لوکیشن کی اجازت دو، پھر دوبارہ دباؤ")});
+}
+function payChange(){
+ let v=pay.value;
+ qrBox.style.display=v==="Cash on Delivery"?"none":"block";
+ paidRow.style.display=v==="Cash on Delivery"?"none":"flex";
+ if(v==="Easypaisa")qrImg.src="easypaisa-qr.png";
+ if(v==="NayaPay")qrImg.src="nayapay-qr.png";
+}
+function repeatOrder(){
+ let old=JSON.parse(localStorage.getItem("rtcLastOrder")||"null");
+ if(!old)return alert("پچھلا آرڈر محفوظ نہیں ہے");
+ cart=old;draw();alert("پچھلا آرڈر باسکٹ میں ڈال دیا ہے");
+}
+function confirmOrder(){
+ if(!Object.keys(cart).length)return alert("پہلے کوئی سبزی شامل کرو");
+ if(!cust.value.trim())return alert("نام لکھو");
+ if(!phone.value.trim())return alert("فون نمبر لکھو");
+ if(!addr.value.trim())return alert("پتہ لکھو");
+ if(!pin)return alert("پن لوکیشن لگاؤ");
+ if(pay.value!=="Cash on Delivery"&&!paid.checked)return alert("پیمنٹ کر کے نشان لگاؤ");
+ localStorage.setItem("rtcLastOrder",JSON.stringify(cart));
+ let lines=Object.entries(cart).map(([i,q])=>P[i][0]+" "+P[i][1]+" ("+P[i][2]+") x "+q+" = Rs "+(P[i][4]*q));
+ let msg="Ready To Cook Lahore - نیا آرڈر\n\nنام: "+cust.value+"\nفون: "+phone.value+
+ "\nپتہ: "+addr.value+"\nپن لوکیشن: "+pin+"\nپیمنٹ: "+pay.value+
+ (note.value.trim()?"\nخاص ہدایت: "+note.value:"")+
+ "\n\n"+lines.join("\n")+"\n\nTOTAL: Rs "+sum()+
+ "\nڈیلیوری چارج Rs 40 فی کلومیٹر، لوکیشن دیکھ کر کنفرم کریں";
+ location.href="https://wa.me/923176058488?text="+encodeURIComponent(msg);
+}
+draw();
 </script>
 </body>
 </html>
